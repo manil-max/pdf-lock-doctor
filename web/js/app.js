@@ -94,7 +94,7 @@ class Card {
     this.state = 'reading';
     this.render();
     try {
-      const plain = await decrypt(this.bytes, password);
+      const plain = await decrypt(this.bytes, password, this.enc.R);
       if (password) knownPasswords.add(password);
       await this.opened(plain);
     } catch (e) {

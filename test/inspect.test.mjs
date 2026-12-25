@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { inspectDocument, clearLocks } from '../web/js/inspect.js';
 import { readEncryption } from '../web/js/pdfinfo.js';
+import { passwordArgs } from '../web/js/qpdf.js';
 import { PDFName, PDFNumber, PDFString } from '../web/vendor/pdf-lib.esm.min.js';
 import { samplePdf, encrypt, qpdf } from './helpers.mjs';
 
@@ -48,6 +49,18 @@ test('signatures are reported, and only an explicit step removes them', async ()
   const { out, code, log } = await qpdf(['--remove-restrictions', '/in.pdf', '/out.pdf'], bytes);
   assert.equal(code, 0, log.join('\n'));
   assert.equal((await inspectDocument(out)).signatures, 0);
+});
+
+test('a non-ASCII password decrypts a pre-5 file the way the verifier accepts it', async () => {
+  // The verifier matches 'gülü' in PDFDocEncoding; qpdf must be given the same bytes.
+  const locked = await encrypt(await samplePdf(), 'R4 AES-128', 'gülü', 'o');
+  const { R } = readEncryption(locked);
+  const bad = await qpdf([`--password=gülü`, '--decrypt', '/in.pdf', '/out.pdf'], locked);
+  assert.equal(bad.code, 2, 'the raw UTF-8 password is rejected by qpdf');
+  const good = await qpdf([...passwordArgs('gülü', R), '--decrypt', '/in.pdf', '/out.pdf'], locked);
+  assert.equal(good.code, 0);
+  assert.equal(readEncryption(good.out), null);
+  assert.equal(passwordArgs('', R)[0], '--password=');
 });
 
 test('protect arguments produce an AES-256 file that needs the password', async () => {
