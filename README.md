@@ -60,7 +60,7 @@ npm test
 
 ## Credits
 
-Built on [qpdf](https://github.com/qpdf/qpdf) (through [qpdf-wasm](https://github.com/neslinesli93/qpdf-wasm)), [pdf-lib](https://github.com/cantoo-scribe/pdf-lib) and [pdf.js](https://github.com/mozilla/pdf.js); their licenses are in [web/vendor/licenses](web/vendor/licenses).
+Built on [qpdf](https://github.com/qpdf/qpdf) (through [qpdf-wasm](https://github.com/neslinesli93/qpdf-wasm), which includes [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) and [zlib](https://github.com/madler/zlib)), [pdf-lib](https://github.com/cantoo-scribe/pdf-lib) and [pdf.js](https://github.com/mozilla/pdf.js); their licenses are in [web/vendor/licenses](web/vendor/licenses). This software is based in part on the work of the Independent JPEG Group.
 
 Ideas, but no code, came from [pdfrip](https://github.com/mufeedvh/pdfrip) (masks, dates, resuming), [PDFDeSecure](https://github.com/abatsakidis/PDFDeSecure) (one-step restriction removal), [pdfunlock](https://github.com/fadeltd/pdfunlock) (reusing a password across files) and [PDF Unlocker Pro](https://github.com/yo-sayantan/PDF_Unlocker_Pro) (building on what you remember).
 
